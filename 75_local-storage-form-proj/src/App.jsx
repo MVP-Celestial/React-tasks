@@ -21,8 +21,11 @@ const App = () => {
     setDescription("");
   };
 
-  const deleteHandler = () => {
-    console.log("deleted")
+  const deleteHandler = (idx) => {
+    const copyUsers = [...allusers]
+    copyUsers.splice(idx,1)
+    setAllUsers(copyUsers); 
+      console.log("deleted")
   }
 
   return (
@@ -76,13 +79,14 @@ const App = () => {
 
       {/* CARDS SECTION */}
       <div className="flex flex-wrap justify-center gap-6 mt-10">
-        {allusers.map((user, index) => (
+        {allusers.map((user, idx) => (
           <Card
-            key={index}
+            idx={idx}
             username={user.username}
             image={user.image}
             role={user.role}
             description={user.description}
+            deleteHandler={deleteHandler}
           />
         ))}
       </div>
