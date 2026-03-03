@@ -41,10 +41,6 @@ export default function ProfileCard(e) {
           Delete
         </button>
 
-       
-
-
-
       </div>
 
     </div>

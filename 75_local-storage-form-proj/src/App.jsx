@@ -6,13 +6,26 @@ const App = () => {
   const [image, setImage] = useState("");
   const [role, setRole] = useState("");
   const [description, setDescription] = useState("");
+  
+  const localData = localStorage.getItem('all-users')
+
+  console.log(JSON.parse(localData))
+  
   const [allusers, setAllUsers] = useState([]);
+
+
+
+
+  
 
   const formHandler = (e) => {
     e.preventDefault();
 
-    const newUser = { username, image, role, description };
+    
     setAllUsers([...allusers, newUser]);
+    const olduser = [...allusers]
+    olduser.push({username, image, role, description})
+    setAllUser(olduser)
 
     // Clear form
     setUsername("");
